@@ -34,19 +34,59 @@ enable_mqtt = 0;
 * **mqtt_name** This is the MQTT identifier that will be broadcast to both the MQTT server and the AdaIO server. If this is not set, the default is to try to obtain the local host name, and if that doesn't work, it defaults to aquarium.
 * **enable_mqtt** Enable or disable MQTT, 0 if disabled, 1 to enable it
 
-onewire_device = "10-xxx";
+## Temperature
+```
+onewire_device = "SN:Name";
+```
 
+* **onewire_device** Define a 1-Wire device by serial number and an associated name. This value can be set manually, but is also written to the config if it doesn't exist the first time the temp probes are started. If no unique name is given, the name is the same as the serial number. You can push the name via MQTT.
+
+## Flow Rate Monitoring
+```
 flowrate_pin = 0;
-onewire_pin = 19;
-debug = "INFO";
-
-
 enable_flowrate = 0;
+```
+
+* **flowrate_pin** The GPIO pin to watch for signals from the flow rate sensor
+* **enable_flowrate** Enable or disable monitoring of the flow rate sensor
+
+## Logging
+```
+debug = "INFO";
+```
+
+The program logs via syslog to /var/log/messages, and can also be configure to send syslog data to an external log collection service (many NAS devices will do this). Use this value to set the logging verbosity. Potential values are
+
+* CRITICAL
+* ERR
+* WARN
+* DEBUG
+* INFO
+
+## Atlas sensor configuration
+```
+o2sensor_address = 0x61;
+phsensor_address = 0x63;
+ecsensor_address = 0x64;
+```
+
+To use the Atlas devices, you MUST set them to be I2C enabled. The PI can only talk to them via I2C. This will define the I2C address used to communicate with the sensors. If no address is given, the sensor is not started or monitored.
+
+## Analog channel setup
+```
+spi_device = "/dev/spidev0.0";
+water_level_channel = 0;
+```
+
+* **spi_device** This is the spi device in /dev to talk to. Note that this default works fine for the Pi and shouldn't be changed.
+* **water_level_channel** The ADC chip channel the system talks to to get at the data for the water level indication
+
+## Miscellaneous
+```
+pump_pin = 11;
 red_led = 15;
 yellow_led = 16;
 green_led = 17;
-pump_pin = 11;
-o2sensor_address = 0x61;
-phsensor_address = 0x63;
-spi_device = "/dev/spidev0.0";
-water_level_channel = 0;
+```
+
+Defaults for these are fine if using this design. 
